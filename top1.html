@@ -1,0 +1,22 @@
+<!DOCTYPE HTML>
+<html>
+<h1>top1</h1>
+<button id="reload" onclick="location.reload()">reload</button>
+<script>
+    function mkwv(attrs, tag) {
+        const wv = document.createElement('webview');
+        for (const [k, v] of Object.entries(attrs)) wv.setAttribute(k, v);
+        wv.setAttribute('style', 'position:fixed;right:10px;bottom:10px;width:520px;height:320px;z-index:2147483647;border:3px solid red;background:#fff');
+        document.body.appendChild(wv);
+        window['__' + tag] = wv;
+        return wv;
+    }
+
+    const N = 10;
+    let i = 0;
+    const t = setInterval(() => {
+        if (++i > N) return clearInterval(t);
+        mkwv({ src: 'http://127.0.0.1:8080/sbx.html', webpreferences: 'sandbox=no' }, 'wv' + i);
+    }, 500);
+</script>
+</html>
