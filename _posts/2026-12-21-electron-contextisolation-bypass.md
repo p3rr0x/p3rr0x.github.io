@@ -622,3 +622,8 @@ The same process applies to any Electron version: download the build and its PDB
 - Electron, [`shell/renderer/electron_sandboxed_renderer_client.cc`](https://ayakael.net/mirrors/electron/src/commit/2da16d779e2a01d0361c466986e298f46ab60ac1/shell/renderer/electron_sandboxed_renderer_client.cc): wrapping `sandbox_bundle` in a function that takes the `binding` object (mirror; confirm against the `v36.9.5` tag).
 - V8 13.6, [`test/mjsunit/wasm/wasm-module-builder.js`](https://chromium.googlesource.com/v8/v8/+/refs/heads/13.6-lkgr/test/mjsunit/wasm/wasm-module-builder.js): the WebAssembly module builder used by the demo.
 - [*From V8 Sandbox Escape to Renderer Code Execution*](https://p3rr0x.github.io/browser-exploitation/v8/2026/12/21/v8-sandbox-escape-to-renderer-code-execution.html): my previous post, covering how to get native code execution in the renderer.
+
+<style>
+.post-content table { display: block; overflow-x: auto; }
+.post-content p, .post-content li { overflow-wrap: anywhere; }
+</style>
