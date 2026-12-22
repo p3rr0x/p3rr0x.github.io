@@ -4,6 +4,7 @@ title: "From V8 Sandbox Escape to Renderer Code Execution"
 date: 2026-12-21
 categories: [browser-exploitation, v8]
 tags: [chrome, v8, v8-sandbox, electron, renderer, exploitation, windows]
+image: /v8_blog/blog1_files/preview-v8.png
 description: >-
   Starting from an arbitrary read/write outside the V8 sandbox, the last mile to
   native code execution in an Electron 36.9.5 renderer: locating the isolate,
