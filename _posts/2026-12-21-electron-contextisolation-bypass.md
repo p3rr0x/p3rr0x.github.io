@@ -5,6 +5,7 @@ date: 2026-12-21 10:00:00 +0000
 categories: [browser-exploitation, electron]
 tags: [electron, v8, contextisolation, renderer, ipc, exploitation, windows]
 description: "Locating Electron's isolated world in renderer memory and executing arbitrary JavaScript in the preload context, starting from an already compromised renderer."
+image: /v8_blog/blog2_files/preview-electron.png
 ---
 
 ## Introduction
