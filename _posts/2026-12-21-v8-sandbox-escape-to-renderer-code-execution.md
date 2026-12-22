@@ -617,3 +617,8 @@ Native code execution in the renderer is where this chain ends and where the nex
 - [V8 sandbox design (src/sandbox/README.md)](https://chromium.googlesource.com/v8/v8/+/refs/heads/main/src/sandbox/README.md)
 - [V8 code pointer table (src/sandbox/code-pointer-table.h)](https://chromium.googlesource.com/v8/v8/+/refs/heads/main/src/sandbox/code-pointer-table.h)
 - [Control-flow Integrity in V8](https://v8.dev/blog/control-flow-integrity)
+
+<style>
+.post-content table { display: block; overflow-x: auto; }
+.post-content p, .post-content li { overflow-wrap: anywhere; }
+</style>
