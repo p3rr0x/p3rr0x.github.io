@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<body style="background-color: white;">
+    <div id="log1"></div>
+    <button id="vp_trigger" onclick="asd()">RUN_SHELLCODE</button>
+    <button id="new_win" onclick="win1()">new_win</button>
+    <button id="back" onclick="history.back()">back</button>
+    <button id="reload" onclick="location.reload()">reload</button>
+    <button id="int3" onclick="%SystemBreak()">int3</button>
+    <script src="wasm-module-builder.js"></script>
+    <script src="electron_demo.js"></script>
+</body>
+</html>
