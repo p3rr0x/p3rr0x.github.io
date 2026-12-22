@@ -23,8 +23,8 @@ This post starts from two issues:
 
 | Stage | Issue |
 | --- | --- |
-| Hole leak → arbitrary heap read/write | [issues.chromium.org/issues/449760249](https://issues.chromium.org/issues/449760249) |
-| V8 sandbox bypass | [issues.chromium.org/issues/446113730](https://issues.chromium.org/issues/446113730) |
+| Hole leak → arbitrary heap read/write | [issues.chromium.org/issues/449760249](https://issues.chromium.org/issues/449760249) | Fixed, CVE-2025-12433 |
+| V8 sandbox bypass | [issues.chromium.org/issues/446113730](https://issues.chromium.org/issues/446113730) | Fixed, no CVE listed |
 
 The hole leak is converted into a stable read/write primitive inside the V8 heap, and the sandbox bypass extends it to read/write outside the V8 sandbox. Now what?
 
@@ -604,7 +604,7 @@ That makes the chain a template rather than a one-off. Against any other build w
 
 ## 8. Conclusion
 
-Starting from an arbitrary read/write that already reached outside the V8 sandbox, the chain got to native code execution in the renderer without relying on a single hardcoded address. Every piece was derived at runtime from one anchor: a leaked pointer gave the isolate, the isolate gave the heap and application bases, the application image gave `VirtualProtect` and the ROP gadgets, a builtin gave the WasmCodePointerTable offset, and a breakpoint gave the one adjustment that can’t be read statically.
+Starting from an arbitrary read/write that already reached outside the V8 sandbox, the chain got to native code execution in the renderer no hardcoded absolute addresses. Every piece was derived at runtime from one anchor: a leaked pointer gave the isolate, the isolate gave the heap and application bases, the application image gave `VirtualProtect` and the ROP gadgets, a builtin gave the WasmCodePointerTable offset, and a breakpoint gave the one adjustment that can’t be read statically.
 
 The step that carried it was the WasmCodePointerTable. The table exists to stop an in-sandbox attacker from forging a code entrypoint, but it assumes the attacker is confined to the sandbox; an out-of-sandbox write reaches the entry directly and turns an exported WebAssembly function into a call to any address. From there the JS-to-WASM wrapper did the awkward part for free — its handling of arguments laid the ROP chain onto the stack, so no stack-pivot gadget was needed to call `VirtualProtect` and jump to the shellcode.
 
