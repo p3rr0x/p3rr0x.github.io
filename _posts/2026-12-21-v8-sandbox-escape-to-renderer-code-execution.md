@@ -599,7 +599,7 @@ A full run logs each stage and ends with the resolved addresses:
 
 The reliability of the memory corruption itself is out of scope here — how dependable the initial bug and the in-sandbox primitive are is a separate question. What this post examines is the step that follows: turning an out-of-sandbox read/write into native code execution.
 
-The walkthrough was done on Electron 36.9.5 (x64), and the concrete addresses, offsets and gadget bytes throughout are specific to that build. None of them is hardcoded as a magic constant. Every value is recovered at runtime from a fixed anchor — the isolate from the leaked pointer, the heap and application bases from the isolate, `VirtualProtect` and the gadgets from the application image, the WasmCodePointerTable offset from a builtin, and the table’s `- 0x60` adjustment from a breakpoint — and each of those steps is shown in full.
+The walkthrough was done on Electron 36.9.5 (x64), and the concrete addresses, offsets and gadget bytes throughout are specific to that build. None of them is hardcoded as a magic constant, the RVAs are per-build stable. Every value is recovered at runtime from a fixed anchor — the isolate from the leaked pointer, the heap and application bases from the isolate, `VirtualProtect` and the gadgets from the application image, the WasmCodePointerTable offset from a builtin, and the table’s `- 0x60` adjustment from a breakpoint — and each of those steps is shown in full.
 
 That makes the chain a template rather than a one-off. Against any other build whose renderer is compromised to the same out-of-sandbox read/write, the same procedure recomputes the same set of values; the logic carries over unchanged and only the measured offsets differ.
 
