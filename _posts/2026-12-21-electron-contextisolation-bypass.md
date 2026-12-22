@@ -613,7 +613,7 @@ The offsets, addresses and values in this post and in the demo are specific to t
 | `flag_hash` | Resolving `v8::internal::flag_hash` with the build’s symbols. |
 | Patch location | Two bytes into the bundle, just after the banner’s opening `/*`. |
 
-The same process applies to any Electron version: download the build and its PDBs, recompute each value as shown, and update the offsets. The two things to check for each version are the bundle’s license banner, whose length sets the space available for the stub, and the V8 behavior the bypass relies on: the lazily computed `flag_hash` and the flag-hash check on cached code.
+The offsets here are for Electron 36.9.5. I also tested the method on Electron 43.x.x (Chromium 150), which embeds a build-time code cache for these bundles, and it worked after recomputing the values. The same process should apply to other builds: download the build and its PDBs, recompute each value as shown, and update the offsets.: download the build and its PDBs, recompute each value as shown, and update the offsets. The two things to check for each version are the bundle’s license banner, whose length sets the space available for the stub, and the V8 behavior the bypass relies on: the lazily computed `flag_hash` and the flag-hash check on cached code.
 
 ## References
 
